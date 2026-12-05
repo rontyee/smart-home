@@ -1,0 +1,40 @@
+@import "tailwindcss";
+
+@theme inline {
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+body {
+  background:
+    radial-gradient(1200px 500px at 0% -10%, rgb(224 231 255 / 0.7), transparent 60%),
+    radial-gradient(900px 400px at 100% 0%, rgb(207 250 254 / 0.6), transparent 60%),
+    #f8fafc;
+  color: #0f172a;
+}
+
+/* A soft card used across the app */
+@utility card {
+  border-radius: 1.25rem;
+  border: 1px solid rgb(226 232 240 / 0.9);
+  background: rgb(255 255 255 / 0.85);
+  backdrop-filter: blur(8px);
+  box-shadow:
+    0 1px 2px rgb(15 23 42 / 0.04),
+    0 8px 24px -12px rgb(15 23 42 / 0.12);
+}
+
+@keyframes fade-in-up {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@utility animate-fade-in {
+  animation: fade-in-up 0.25s ease-out both;
+}
