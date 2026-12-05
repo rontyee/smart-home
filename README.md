@@ -61,7 +61,7 @@ All topics start with your `MQTT_TOPIC_PREFIX`, for example `dma-smarthome/alice
 
 ```jsonc
 // sensors/temperature
-{"sensor_id": "temp-sensor-1", "room": "Living Room", "temperature": 27.41, "humidity": 61.2, "timestamp": "2026-12-05T04:48:17+00:00"}
+{"sensor_id": "temp-sensor-1", "room": "Living Room", "temperature": 27.41, "humidity": 61.2, "timestamp": "2026-12-05T10:48:17+06:00"}
 
 // devices/<id>/heartbeat
 {"device_id": "…", "name": "Ceiling Fan", "kind": "fan", "room": "Living Room",
@@ -155,6 +155,7 @@ Admin: `python manage.py createsuperuser`, then http://localhost:8000/admin/.
 
 | Variable | Default | Meaning |
 |----------|---------|---------|
+| `DJANGO_TIME_ZONE` | `Asia/Dhaka` | time zone for API responses, admin and MQTT timestamps (DB stays UTC) |
 | `MQTT_HOST` / `MQTT_PORT` | `broker.emqx.io` / `1883` | broker for the Python services (TCP) |
 | `MQTT_WS_URL` | `wss://broker.emqx.io:8084/mqtt` | broker for the browser (WebSockets) |
 | `MQTT_TOPIC_PREFIX` | `dma-smarthome/demo` | **make it unique** |

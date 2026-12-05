@@ -90,7 +90,7 @@ class Command(BaseCommand):
                     "room": room,
                     "temperature": round(temperature + random.gauss(0, 0.08), 2),
                     "humidity": round(min(100.0, max(0.0, humidity + random.gauss(0, 0.3))), 1),
-                    "timestamp": timezone.now().isoformat(),
+                    "timestamp": timezone.localtime().isoformat(),
                 }
                 publish_json(client, temperature_topic(), reading)
                 logger.info(

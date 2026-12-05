@@ -81,7 +81,7 @@ class CommandResult:
             "status": self.status,
             "message": self.message,
             "state": self.state,
-            "timestamp": timezone.now().isoformat(),
+            "timestamp": timezone.localtime().isoformat(),
         }
 
 
@@ -166,7 +166,7 @@ def build_heartbeat(device: Device) -> dict:
         "room": device.room,
         "state": device.state(),
         "power_watts": estimate_power_watts(device),
-        "timestamp": timezone.now().isoformat(),
+        "timestamp": timezone.localtime().isoformat(),
     }
 
 
